@@ -1,5 +1,5 @@
 {
-  "git": { "deploymentEnabled": { "ios/testflight-partner-home-20261024": false } },
+  "git": { "deploymentEnabled": { "ios/testflight-partner-home-20261024": false, "fix/post-login-loading-20261204": false } },
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]

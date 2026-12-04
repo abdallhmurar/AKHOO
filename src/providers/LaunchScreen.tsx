@@ -34,11 +34,12 @@ export function LaunchScreen() {
 
   return (
     <View style={styles.launch}>
-      <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="cover" nativeControls={false} />
+      <VideoView player={player} style={[StyleSheet.absoluteFill, styles.video]} contentFit="contain" nativeControls={false} />
     </View>
   )
 }
 
 const styles = StyleSheet.create({
-  launch: { flex: 1, backgroundColor: civicColors.fog, overflow: 'hidden' }
+  launch: { flex: 1, backgroundColor: civicColors.fog, overflow: 'hidden' },
+  video: { width: '100%', height: '100%' }
 })
