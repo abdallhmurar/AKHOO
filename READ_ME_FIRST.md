@@ -5,11 +5,11 @@
 The complete text of this file as it was before the 2026-10-27 restructure (every old state detail, the 45 change-log entries, the owner's earlier instructions) is kept in `docs/archive/READ_ME_FIRST-until-2026-10-27.md`. Nothing was deleted, only moved.
 
 ## 0. الوضع الآن (للمالك) — محدّث 2026-12-04
-- **تحميل بعد الدخول (4/12):** تصحيح مبدئي محفوظ بفرع مستقل: إغلاق الكيبورد قبل الدخول، وعرض فيديو أندرويد كاملًا. لم يُنشر؛ تأكيد سبب قصّ الشاشة والنتيجة على الآيفون والأندرويد يحتاج تجربة فعلية.
+- **تحميل 4/12 — المشكلة لسه موجودة:** المالك أكد إن أندرويد لسه مقصوص. تصحيح الكيبورد منشور بس النتيجة مش محلولة؛ رفع الآيفون 2.0.9 (36) انلغى قبل المراجعة. بدنا صورة أو تسجيل للشاشة المقصوصة لتحديد السبب.
 - **موافقة 4/11:** المالك طلب صراحة النشر العام لتنبيهات القرب بالخلفية على App Store وGoogle Play، وليس مسارات التجربة. الآيفون أُرسل للمراجعة؛ أندرويد مرفوع كمسودة إنتاج بانتظار تصريح Google للموقع. فحص الإشعار والتلفون مقفّل لم يتم بعد.
 - **موافقة نشر 2/11:** المالك وافق صراحة على نشر إصلاح الصور للآيفون على App Store ولأندرويد كتحديث سريع. إرسال الآيفون للمراجعة اكتمل 3/11، وأندرويد نُشر 2/11.
-- **آيفون:** 2.0.8 (35) لتنبيهات القرب أُرسلت لمراجعة App Store يوم 4/11؛ `WAITING_FOR_REVIEW` والنشر تلقائي بعد الموافقة. نسخة 2.0.7 (34) منشورة حاليًا.
-- **أندرويد:** 2.0.6 (11) مرفوعة كمسودة في مسار النشر العام؛ Google منع النشر لغياب تصريح الموقع والخدمة بالخلفية. يلزم إكمال التصريح وفيديو حقيقي، ثم نشر نفس البناء. 2.0.5 (10) بعدها النسخة المتاحة لإسرائيل؛ إصلاح الصور والشراكة والإغلاق محفوظين.
+- **آيفون:** 2.0.8 (35) منشورة `READY_FOR_SALE` بفحص 4/12. 2.0.9 (36) انبنت، بس رفعها انلغى بعد تأكيد استمرار القصّ. صفحة 2.0.9 مسودة بدون بناء مرتبط؛ ما انبعثت للمراجعة. حاجز الاتفاقية زال من API.
+- **أندرويد:** 2.0.6 (11) منشورة، مسار الإنتاج `completed` بفحص 4/12. تصحيح إغلاق الكيبورد نُشر كتحديث سريع وفحص ملفه نجح؛ المالك أكد بعدها إن الشاشة لسه مقصوصة. هوية التحديث المثبّت على جهازه غير مؤكدة.
 - **الويب والأدمن:** إصلاح الصور حي ومفحوص سابقًا. توضيح الموقع بالخلفية نُشر بصفحة الخصوصية على akhoo.app باللغات الثلاث يوم 4/11؛ تصميم الموقع ما تغيّر.
 - **حماية الصور:** صلاحيات السيرفر 0054 مطبّقة، بس الروابط العامة القديمة لسه مفتوحة؛ الحماية الكاملة لسه مش مفعّلة. إغلاقها بعد وصول النسخ الجديدة وتجربتها وقرار التعامل مع اللي ما حدّثوا.
 - **نموذج الشركاء:** حقيقي على الويب وأندرويد وآيفون، ووصول الطلبات انجرّب سابقًا حسب سجل 29–31/10؛ تنبيه البريد لـ support@akhoo.app شغّال.
@@ -40,9 +40,10 @@ If you must touch another owner's area, say so in the change log and keep the ch
 **Active work (claim before you start, remove when done)**
 | Agent | What | Branch | Since |
 |---|---|---|---|
+| Codex | Loading crop still reported; awaiting actual phone capture, iOS upload canceled | fix/post-login-loading-20261204 | 2026-12-04 |
 
 ## 3. Current state (nearby release updated 2026-11-04)
-**Post-login loading, 4 December:** candidate on `fix/post-login-loading-20261204`: dismiss keyboard before valid login/signup and OAuth; Android launch video uses explicit full sizing and `contain` (iOS already uses `contain`). The reported half-screen crop has not been reproduced on a physical device; keyboard involvement is a hypothesis. No deployment/store/OTA; preserve newer release-branch changes when integrating.
+**Loading publication, 4 December:** Android keyboard-dismiss OTA is published and its manifest/bundle verified for `2.0.6-nearby-v1`, but the owner explicitly reports the screen is still cropped. Device OTA identity unverified. iOS build 2.0.9 (36) finished and native configuration checked; EAS upload `50489f1c…` CANCELED before upload/review. Store version `66d0eaae…` remains a draft without a build. Both shipped video graphs already use `contain`; need an actual capture to diagnose the remaining cause. Do not submit the canceled candidate. Details: `docs/loading-release-2026-12-04.md`.
 **Nearby alerts, 4 November:** public publication authorized. iOS 2.0.8 (35) WAITING_FOR_REVIEW, auto-release; Android 2.0.6 (11) production draft committed but blocked by missing permission declaration. Public privacy policy deployed. Complete Play Console declaration/demo, then publish existing draft; no new authorization/build needed. Physical locked-phone QA remains unverified. Details: `docs/nearby-alerts-production-release-2026-11-04.md`.
 **iOS** (App Store Connect app `6809610412`, bundle `app.akhoo.help`)
 - **2.0.8 (35): WAITING_FOR_REVIEW since 2026-11-04 11:53 UTC**, public App Store submission at the owner's explicit request, automatic release `AFTER_APPROVAL`. Version `7eb0c015-af5e-4001-b314-8adc0ba0718c`, build `e1eda923-7da5-4f27-863b-b8ff63622d6d` VALID, review submission `c051dfe6-4964-4f40-9bde-212efcbbae92`. Optional background nearby alerts; signed IPA configuration and 15 screenshots checked; physical-phone delivery unverified. Report: `docs/nearby-alerts-production-release-2026-11-04.md`.
@@ -94,10 +95,11 @@ If you must touch another owner's area, say so in the change log and keep the ch
 - **Gotchas:** `expo export` caches environment variables, so use `--clear` when they change. Git Bash rewrites values that start with `/` (for example `VITE_BASE_PATH=/`); set `MSYS_NO_PATHCONV=1`. Copies of `credentials/` inside a worktree stay git-ignored; delete them afterwards.
 
 ## 5. Version registry (reserve before using)
+Reserved 2026-12-04: iOS **2.0.9 (36)** for the authorized loading fix on `ios/loading-fix-20261204`; next free iOS build 37. Android OTA retains **2.0.6 (11)** / runtime `2.0.6-nearby-v1`.
 | Platform | Used | Next free |
 |---|---|---|
-| iOS App Store / TestFlight | 2.0.0 (≤16), 2.0.1 (17), 2.0.2 (28), 2.0.3 (29), 2.0.4 (30 beta, 31 live), 2.0.5 (32, live), 2.0.6 (33, live), **2.0.7 (34 live)**, **2.0.8 (35 WAITING_FOR_REVIEW, auto-release)** | build **36** |
-| Android | versionCode 7 (closed test), 8 (2.0.3), 9 (2.0.4), **10 (2.0.5 live; photo OTA 2026-11-02)**, **11 (2.0.6 production draft; permission declaration pending)** | **12** |
+| iOS App Store / TestFlight | 2.0.0 (≤16), 2.0.1 (17), 2.0.2 (28), 2.0.3 (29), 2.0.4 (30 beta, 31 live), 2.0.5 (32), 2.0.6 (33), 2.0.7 (34), **2.0.8 (35 live)**, **2.0.9 (36 built; upload canceled)** | build **37** |
+| Android | versionCode 7 (closed test), 8 (2.0.3), 9 (2.0.4), 10 (2.0.5; photo OTA), **11 (2.0.6 live; loading OTA 2026-12-04)** | **12** |
 | Supabase SQL migrations | `0001`–`0054` applied; `0054` applied 2026-11-02, public bucket unchanged | **0055** |
 
 ## 6. Credentials map (never commit)
@@ -108,6 +110,7 @@ If you must touch another owner's area, say so in the change log and keep the ch
 **Not done:** manual QA on real phones (request flow with push, delete account, password reset, the new releases); the volunteer screenshot is missing from the store sets (Arabic, English, Hebrew all show Home, request, perks, activity); a native Hebrew reader for the Hebrew store text; the Android partner form labels its applications `source = ios` (Android runs `PartnerEnrollment.ios.tsx`; fix in the next Android OTA: use `Platform.OS`); per-language emails need the app to store the user language in auth metadata; finish request-photo private cutover after compatible iOS/Android/web/admin rollout and an explicit old-client decision (iOS 2.0.6/older and Android installations without the photo OTA still depend on public URLs; see the photo privacy report); human legal review of the English and Hebrew text; background location for Android volunteers (needs Google's permission declaration and a new build); iOS notification settings screen and tap routing for the new events; backlog: audit-log page, admin management, R8/DEX warning (deadline 2027).
 
 ## 8. Change log (newest first, 3 lines at most per entry; older entries are in the archive)
+- 2026-12-04 — Codex — Owner confirmed loading is still cropped on Android; resolution is NOT verified. Canceled queued iOS build-36 upload (read-back CANCELED); iOS 2.0.8 remains live. Android keyboard-only OTA stays published; next diagnosis needs a phone capture. Details: `docs/loading-release-2026-12-04.md`.
 - 2026-12-04 — Codex — Prepared cropped-loading candidate: keyboard dismissal (small auth UI change in Claude's area), uncropped Android video. Typecheck, 354 tests and iOS/Android JS exports passed; lint has no errors. GitHub branch only, Vercel deployment disabled; native-device reproduction/QA pending.
 - 2026-11-04 — Codex — Public-release request in build/store area: iOS 2.0.8 (35) WAITING_FOR_REVIEW/auto-release; Android 2.0.6 (11) production draft, blocked by Google permission declaration. Public privacy deployed; artifact/API checks, main typecheck/lint/354 tests passed. Details: `docs/nearby-alerts-production-release-2026-11-04.md`; physical QA pending.
 - 2026-11-04 — Codex — Reserved approved nearby-alert test builds iOS 35 / Android 11 (Claude-owned build/store area); iOS 2.0.7 rechecked live. This main change is documentation only; feature code stays on the separate test branches.
