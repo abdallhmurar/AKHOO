@@ -2,6 +2,8 @@
 
 The owner reported a half-screen loading display after login on both phones and explicitly requested public publication. The keyboard-related cause remains a hypothesis: it has not been reproduced or confirmed fixed on a physical phone. The patch dismisses the keyboard before valid email login, signup, and OAuth.
 
+**Latest owner feedback (4 December):** after an initial ambiguous reply, the owner explicitly confirmed Android is **still cropped**. Do not mark this bug resolved. The installed OTA identity was not captured, so patch installation on that phone is also unverified. Canceled the queued iOS upload rather than submit the keyboard-only candidate for App Review. Need a screenshot/short recording of the actual cropped screen to distinguish the affected screen, clipping direction, and layout from the video frame. Code inspection found no proven second cause; no speculative second visual patch was deployed.
+
 ## Source scope
 
 - Android release branch `android/loading-fix-20261204`, source commit `86180b4d0c1563bdd237639285af752cf9b68aea`, based on shipped nearby-alert source `7da3f3c` (binary source `cb41e37`).
@@ -18,12 +20,12 @@ The owner reported a half-screen loading display after login on both phones and 
 - An initial verification request omitted Expo's per-asset authorization headers and returned 403. Repeating with the same headers the native updater uses succeeded; this was a verification-client error, not evidence of a broken release.
 - Runtime 2.0.5 still resolves to photo update `01a19c0d-165a-757c-ab4e-091fda0599d4`. No native version bump or Play listing change.
 - Validation: typecheck; **394 tests / 64 files**; lint zero errors, one pre-existing warning; native configuration checks; Android export and shipped-presentation verification. Actual bundle graph checked, including three keyboard dismissals.
-- Phone verification remains pending. Open online for about a minute, close/reopen, then repeat the login path that previously showed the crop. Manifest availability is not proof the device installed it.
+- The owner reports the screen is **still cropped** after being asked to open online, close/reopen and repeat login. Manifest availability is not proof the device installed this OTA. The harmless keyboard-dismiss change remains published; no claim of visual resolution.
 
-## iOS — built, upload queued
+## iOS — built, upload canceled after failed user check
 
 - **2.0.9 (36)** built; next free build **37**. EAS build `a2c36489-7f15-458d-9130-5ed5905031e8`, profile `loading-release-209`, store distribution, **FINISHED** at 15:16 UTC.
-- EAS upload submission `50489f1c-44e8-45d0-a156-157668c363e6` scheduled for this exact build, **IN_QUEUE** at 15:30 UTC. No TestFlight groups created. Build 36 is not yet visible to Apple's API; App Review submission remains pending.
+- EAS upload submission `50489f1c-44e8-45d0-a156-157668c363e6` was queued, then **CANCELED** following the owner's explicit report that Android remains cropped. No TestFlight groups created and no App Review submission made. Build 36 was not visible to Apple's API at the last check.
 - Preserve `partnerHomeBeta=true`, `nearbyBackgroundAlerts=true`, runtime `2.0.9-testflight-nearby-v1`, and disabled OTA. Historical profile naming does not make this a TestFlight-only release.
 - Apple initially blocked the API with `FORBIDDEN.REQUIRED_AGREEMENTS_MISSING_OR_EXPIRED`. The owner was directed to review/accept the updated Developer Program License Agreement. API access subsequently succeeded; no agreement was accepted by automation.
 - Current public **2.0.8 READY_FOR_SALE** verified through Apple API on 4 December.
@@ -32,4 +34,4 @@ The owner reported a half-screen loading display after login on both phones and 
 
 ## Remaining
 
-Wait for the queued iOS upload, verify Apple processing, attach build 36, and submit this version for App Review under the owner's existing publication authorization. Confirm the actual loading display on both phones. Do not describe an uploaded build or a pending review as publicly available.
+Obtain an actual capture of the cropped screen and identify the failing layout (and installed Android update). Reproduce and fix the remaining cause before another rollout. The owner's public-release authorization remains; use a newly reserved build number for a changed iOS binary. Do not run the prepared submission script for the canceled keyboard-only candidate. Version 2.0.9 remains a draft with no attached build; shipped iOS 2.0.8 is unchanged.
