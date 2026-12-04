@@ -5,6 +5,7 @@
 The complete text of this file as it was before the 2026-10-27 restructure (every old state detail, the 45 change-log entries, the owner's earlier instructions) is kept in `docs/archive/READ_ME_FIRST-until-2026-10-27.md`. Nothing was deleted, only moved.
 
 ## 0. الوضع الآن (للمالك) — محدّث 2026-11-04
+- **نشر التحميل 4/12:** المالك طلب النشر على الجهازين. الآيفون 2.0.9 (36) محجوز لتصحيح إغلاق الكيبورد قبل الدخول فوق مصدر 2.0.8. Apple API يمنع المتابعة لحين موافقة مالك الحساب على الاتفاقية المحدّثة؛ لم يُرسل تحديث المتجر بعد.
 - **موافقة 4/11:** المالك طلب صراحة النشر العام لتنبيهات القرب بالخلفية على App Store وGoogle Play، وليس مسارات التجربة. الآيفون أُرسل للمراجعة؛ أندرويد مرفوع كمسودة إنتاج بانتظار تصريح Google للموقع. فحص الإشعار والتلفون مقفّل لم يتم بعد.
 - **موافقة نشر 2/11:** المالك وافق صراحة على نشر إصلاح الصور للآيفون على App Store ولأندرويد كتحديث سريع. إرسال الآيفون للمراجعة اكتمل 3/11، وأندرويد نُشر 2/11.
 - **آيفون:** 2.0.8 (35) لتنبيهات القرب أُرسلت لمراجعة App Store يوم 4/11؛ `WAITING_FOR_REVIEW` والنشر تلقائي بعد الموافقة. نسخة 2.0.7 (34) منشورة حاليًا.
@@ -39,8 +40,10 @@ If you must touch another owner's area, say so in the change log and keep the ch
 **Active work (claim before you start, remove when done)**
 | Agent | What | Branch | Since |
 |---|---|---|---|
+| Codex | Authorized iOS loading fix; Apple agreement blocks submission | ios/loading-fix-20261204 | 2026-12-04 |
 
 ## 3. Current state (nearby release updated 2026-11-04)
+**Loading publication, 4 December:** owner explicitly authorized iOS/Android publication. iOS candidate 2.0.9 (36), source based on shipped 2.0.8 (85cb5f7 / binary b6f74c1), only functional change dismisses keyboard before valid login/signup/OAuth. Preserve nearby and partner flags, store distribution, and disabled OTA. Apple API currently returns 403 FORBIDDEN.REQUIRED_AGREEMENTS_MISSING_OR_EXPIRED; owner is reviewing the updated agreement. Physical crop reproduction/QA remains unverified.
 **Nearby alerts, 4 November:** public publication authorized. iOS 2.0.8 (35) WAITING_FOR_REVIEW, auto-release; Android 2.0.6 (11) production draft committed but blocked by missing permission declaration. Public privacy policy deployed. Complete Play Console declaration/demo, then publish existing draft; no new authorization/build needed. Physical locked-phone QA remains unverified. Details: `docs/nearby-alerts-production-release-2026-11-04.md`.
 **iOS** (App Store Connect app `6809610412`, bundle `app.akhoo.help`)
 - **2.0.8 (35): WAITING_FOR_REVIEW since 2026-11-04 11:53 UTC**, public App Store submission at the owner's explicit request, automatic release `AFTER_APPROVAL`. Version `7eb0c015-af5e-4001-b314-8adc0ba0718c`, build `e1eda923-7da5-4f27-863b-b8ff63622d6d` VALID, review submission `c051dfe6-4964-4f40-9bde-212efcbbae92`. Optional background nearby alerts; signed IPA configuration and 15 screenshots checked; physical-phone delivery unverified. Report: `docs/nearby-alerts-production-release-2026-11-04.md`.
@@ -92,6 +95,7 @@ If you must touch another owner's area, say so in the change log and keep the ch
 - **Gotchas:** `expo export` caches environment variables, so use `--clear` when they change. Git Bash rewrites values that start with `/` (for example `VITE_BASE_PATH=/`); set `MSYS_NO_PATHCONV=1`. Copies of `credentials/` inside a worktree stay git-ignored; delete them afterwards.
 
 ## 5. Version registry (reserve before using)
+Reserved 2026-12-04: iOS **2.0.9 (36)** for the owner-authorized loading fix, branch `ios/loading-fix-20261204`; next free build 37. EAS latest build is 35; App Store API verification is currently blocked by the unsigned updated developer agreement.
 | Platform | Used | Next free |
 |---|---|---|
 | iOS App Store / TestFlight | 2.0.0 (≤16), 2.0.1 (17), 2.0.2 (28), 2.0.3 (29), 2.0.4 (30 beta, 31 live), 2.0.5 (32, live), 2.0.6 (33, live), **2.0.7 (34 live)**, **2.0.8 (35 WAITING_FOR_REVIEW, auto-release)** | build **36** |
@@ -106,6 +110,7 @@ If you must touch another owner's area, say so in the change log and keep the ch
 **Not done:** manual QA on real phones (request flow with push, delete account, password reset, the new releases); the volunteer screenshot is missing from the store sets (Arabic, English, Hebrew all show Home, request, perks, activity); a native Hebrew reader for the Hebrew store text; the Android partner form labels its applications `source = ios` (Android runs `PartnerEnrollment.ios.tsx`; fix in the next Android OTA: use `Platform.OS`); per-language emails need the app to store the user language in auth metadata; finish request-photo private cutover after compatible iOS/Android/web/admin rollout and an explicit old-client decision (iOS 2.0.6/older and Android installations without the photo OTA still depend on public URLs; see the photo privacy report); human legal review of the English and Hebrew text; background location for Android volunteers (needs Google's permission declaration and a new build); iOS notification settings screen and tap routing for the new events; backlog: audit-log page, admin management, R8/DEX warning (deadline 2027).
 
 ## 8. Change log (newest first, 3 lines at most per entry; older entries are in the archive)
+- 2026-12-04 — Codex — Prepared authorized iOS 2.0.9 (36) loading release in Claude's pipeline area. Typecheck/389 tests passed; lint has one existing warning. Apple agreement blocks App Store API; build/review state and physical crop QA not yet verified.
 - 2026-11-04 — Codex — Public-release request in build/store area: iOS 2.0.8 (35) WAITING_FOR_REVIEW/auto-release; Android 2.0.6 (11) production draft, blocked by Google permission declaration. Public privacy deployed; artifact/API checks, main typecheck/lint/354 tests passed. Details: `docs/nearby-alerts-production-release-2026-11-04.md`; physical QA pending.
 - 2026-11-04 — Codex — Reserved approved nearby-alert test builds iOS 35 / Android 11 (Claude-owned build/store area); iOS 2.0.7 rechecked live. This main change is documentation only; feature code stays on the separate test branches.
 Format: `date — who — what (where) — external effect — verified how`
