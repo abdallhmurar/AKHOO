@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native'
+import { Alert, Keyboard, Pressable, StyleSheet, Text, View } from 'react-native'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { AppleLogo, ArrowLeft, ArrowRight, CheckCircle, ShieldCheck } from 'phosphor-react-native'
 import { useTranslation } from 'react-i18next'
@@ -84,6 +84,7 @@ function OAuthButtons() {
   const [error, setError] = useState<string | undefined>()
 
   async function handlePress(provider: OAuthProvider) {
+    Keyboard.dismiss()
     setError(undefined)
     setLoadingProvider(provider)
     try {
@@ -145,6 +146,7 @@ export function LoginScreen() {
     if (password.length < 6) next.password = t('auth.login.errors.passwordTooShort')
     setErrors(next)
     if (Object.keys(next).length > 0) return
+    Keyboard.dismiss()
     setLoading(true)
     try {
       await signIn(email, password)
@@ -221,6 +223,7 @@ export function SignupScreen() {
     else if (confirmPassword !== password) next.confirmPassword = t('auth.signup.errors.passwordMismatch')
     setErrors(next)
     if (Object.keys(next).length > 0 || !normalizedPhone) return
+    Keyboard.dismiss()
     setLoading(true)
     try {
       const result = await signUp({ email: email.trim(), password, fullName: name.trim(), phone: normalizedPhone })
